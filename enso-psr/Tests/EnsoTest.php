@@ -87,4 +87,17 @@ class EnsoTest extends TestCase
             'message' => 'string',
         ]));
     }
+
+    public function testCliBadRouteHidesDetailsOutsideDev()
+    {
+        $process = new Process(['./enso', 'some/bad/route'], env: ['ENSO_ENV' => 'prod']);
+
+        $process->run();
+        $output = json_decode($process->getOutput(), associative: true);
+
+        static::assertNotEquals((int) $process->getExitCode(), (int) 0);
+
+        static::assertSame(['class', 'message'], array_keys($output));
+        static::assertSame('Internal server error', $output['message']);
+    }
 }

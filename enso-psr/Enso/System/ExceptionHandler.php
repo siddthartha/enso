@@ -41,13 +41,29 @@ class ExceptionHandler
          *     )
          * )
          */
-        $response = (new Response([
-            'class' => $throwable::class,
-            'message' => $throwable->getMessage(),
-            'file' => $throwable->getFile(),
-            'line' => $throwable->getLine(),
-            'trace' => getenv('ENSO_DEBUG', false) ? $throwable->getTrace() : null,
-        ]))
+        if (Runtime::isDev())
+        {
+            $data = [
+                'class' => $throwable::class,
+                'message' => $throwable->getMessage(),
+                'file' => $throwable->getFile(),
+                'line' => $throwable->getLine(),
+                'trace' => Runtime::isDebug() ? $throwable->getTrace() : null,
+            ];
+        }
+        else
+        {
+            // messages and traces can carry secrets taken from the environment (API keys in URLs, DSNs):
+            // outside dev/test they go to the error log only
+            error_log((string) $throwable);
+
+            $data = [
+                'class' => $throwable::class,
+                'message' => 'Internal server error',
+            ];
+        }
+
+        $response = (new Response($data))
             ->withStatus(Status::INTERNAL_SERVER_ERROR, 'Internal server error')
             ->withHeader('Access-Control-Allow-Origin', '*')
             ->withHeader('Content-type', 'application/json')

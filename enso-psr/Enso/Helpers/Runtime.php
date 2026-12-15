@@ -82,6 +82,26 @@ final class Runtime
     }
 
     /**
+     * Development or test environment (ENSO_ENV); anything else, including unset, is production
+     *
+     * @return bool
+     */
+    public static function isDev(): bool
+    {
+        return in_array($_ENV['ENSO_ENV'] ?? getenv('ENSO_ENV'), ['dev', 'test'], true);
+    }
+
+    /**
+     * ENSO_DEBUG flag ("0", "false", "off" and empty are false)
+     *
+     * @return bool
+     */
+    public static function isDebug(): bool
+    {
+        return filter_var($_ENV['ENSO_DEBUG'] ?? getenv('ENSO_DEBUG'), FILTER_VALIDATE_BOOLEAN);
+    }
+
+    /**
      * Long-live process
      *
      * @return bool
