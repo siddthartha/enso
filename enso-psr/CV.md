@@ -125,10 +125,10 @@ Stack: `PHP` `Yii` `PostgreSQL` `PostGIS` `Elasticsearch` `OpenStreetMap` `MapBo
 ### Lead Developer — MoyZhKH
 *Nov 2018 – Sep 2019*
 
-Inherited a failing CRM for housing & utilities management companies — 3 years and 15 engineers had produced a system too slow to use in production. Brought in by the CEO after the entire team was let go.
+Inherited a failing CRM for housing & utilities management companies — 3 years and 10+ engineers had produced a system too slow to use in production. Brought in by the CEO after the entire team was let go.
 
 - Conducted a full technical audit over one sprint to assess viability; recommended refactor over rewrite and assembled a team of 4 (senior frontend, senior backend, mid-level dev, systems analyst)
-- Bottleneck #1: no engineering process — no containerisation, no CI/CD, no async collaboration; set up Docker, Bitbucket Pipelines, and a full Agile workflow for a distributed remote team, which proved more effective than their previous 15-person on-site setup
+- Bottleneck #1: no engineering process — no containerisation, no CI/CD, no async collaboration; set up Docker, Bitbucket Pipelines, and a full Agile workflow for a distributed remote team, which proved more effective than their previous on-site setup
 - Bottleneck #2: no job queue — unified utility bill (EPD) generation across thousands of apartments per management company had to complete within a strict post-period accounting window; sequential processing made this impossible; resolved with RabbitMQ queue-based distributed computation with parallel job processing across dedicated workers
 - Bottleneck #3: monolithic SPA with deeply nested tables and forms taking minutes to load; decomposed into independently loadable modules via webpack code splitting and lazy API loading — effectively a micro-frontend architecture
 - Bottleneck #4: single shared database made onboarding new management companies a scaling risk; introduced PostgreSQL sharding via a custom Yii2 behavior integrated transparently into the ORM layer — effectively transforming the product from a single-tenant CRM into a scalable multi-tenant cloud platform capable of serving thousands of companies
