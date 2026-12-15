@@ -78,7 +78,7 @@ final class Runtime
 
     public static function haveSwoole(): bool
     {
-        return function_exists('swoole_version') && is_string(swoole_version());
+        return extension_loaded('openswoole') || extension_loaded('swoole');
     }
 
     /**

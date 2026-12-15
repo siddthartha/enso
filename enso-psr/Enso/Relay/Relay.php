@@ -23,7 +23,7 @@ class Relay extends RequestHandler
         $this->_queue[] = $middleware;
     }
 
-    public function handle(RequestInterface $request, callable $next = null): ResponseInterface
+    public function handle(RequestInterface $request, ?callable $next = null): ResponseInterface
     {
         reset($this->_queue);
 
