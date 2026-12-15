@@ -1,4 +1,4 @@
-FROM openswoole/swoole:4.11-php8.1
+FROM openswoole/openswoole:26.11-php8.4
 
 # COPY opcache.ini /usr/local/etc/php/conf.d/
 COPY ./php.ini /usr/local/etc/php/

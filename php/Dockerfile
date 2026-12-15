@@ -1,4 +1,4 @@
-FROM php:8.1-fpm
+FROM php:8.4-fpm
 
 # COPY opcache.ini /usr/local/etc/php/conf.d/
 COPY ./php.ini /usr/local/etc/php/

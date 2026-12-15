@@ -39,7 +39,7 @@ final class WebEmitter implements EmitterInterface
 
     private int $bufferSize;
 
-    public function __construct(int $bufferSize = null)
+    public function __construct(?int $bufferSize = null)
     {
         if ($bufferSize !== null && $bufferSize <= 0)
         {
@@ -169,7 +169,7 @@ final class WebEmitter implements EmitterInterface
         return headers_sent();
     }
 
-    private function sendHeader(string $string, bool $replace = true, int $code = null): void
+    private function sendHeader(string $string, bool $replace = true, ?int $code = null): void
     {
         if (Runtime::isCLI())
         {

@@ -45,7 +45,7 @@ abstract class ActionHandler implements MiddlewareInterface
      * @param callable|null $next
      * @return Response
      */
-    public function handle(RequestInterface $request, callable $next = null): ResponseInterface
+    public function handle(RequestInterface $request, ?callable $next = null): ResponseInterface
     {
         $this->_request = $request;
 
