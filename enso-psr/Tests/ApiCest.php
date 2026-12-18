@@ -82,6 +82,26 @@ class ApiCest
         ]);
     }
     
+    public function tryHeadOnGetRoute(ApiTester $I)
+    {
+        $I->sendHead('/default/index');
+        $I->seeResponseCodeIs(200);
+        $I->seeResponseEquals('');
+    }
+
+    public function tryHeadOnRouteWithoutHead(ApiTester $I)
+    {
+        // HEAD is allowed per route in config/routing.php; this route sends a message, so it is not listed there
+        $I->sendHead('/default/telegram');
+        $I->seeResponseCodeIs(405);
+    }
+
+    public function tryMethodNotAllowed(ApiTester $I)
+    {
+        $I->sendPost('/default/index');
+        $I->seeResponseCodeIs(405);
+    }
+
     public function tryStaticFile(ApiTester $I)
     {
         $faviconMd5 = md5(file_get_contents("public/favicon.ico"));
