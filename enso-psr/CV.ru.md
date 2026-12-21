@@ -48,10 +48,10 @@ AI-first финтех-стартап: виртуальные USD-карты дл
 
 ---
 
-### Lead Backend Developer / Tech Lead — ApolloRise Tech
+### Lead Backend Developer / Tech Lead — [ApolloRise Tech](https://apollorise.tech)
 *Ноябрь 2025 – Июнь 2026*
 
-Облачная EdTech-платформа для изучения иностранных языков: работа с медиа, облачное хранилище S3, интерактивные упражнения, покупка курсов через Stripe.
+**[Tadestim](https://tadestim.com)** — облачная EdTech-платформа для изучения иностранных языков: работа с медиа, облачное хранилище S3, интерактивные упражнения, покупка курсов через Stripe.
 
 - AI-assisted разработка с агентами *Qwen Code* и *Claude Code*
 - Интеграция в Agile-процесс с CI/CD-пайплайнами
@@ -82,7 +82,7 @@ AI-платформа, агрегирующая популярные ML-моде
 ### Lead Backend Developer — Clivetor
 *Январь 2023 – Апрель 2024*
 
-Спроектировал и разработал сервис генерации изображений на базе StableDiffusion, размещённый вручную в RunPod.
+Спроектировал и разработал сервис генерации изображений на базе StableDiffusion, размещённый вручную в RunPod — [imake.porn](https://imake.porn) *(контент для взрослых, NSFW 18+)*.
 
 - Микросервис на Lumen / Swoole с API для запуска ML-пайплайнов в serverless-среде (RunPod.io): SD, upscale, определение возраста, face swap и другие
 
