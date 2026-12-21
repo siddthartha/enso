@@ -48,10 +48,10 @@ Stack: `Claude Code` `MCP` `Docker` `Fly.io` `GitHub Actions` `New Relic` `Playw
 
 ---
 
-### Lead Backend Developer / Tech Lead — ApolloRise Tech
+### Lead Backend Developer / Tech Lead — [ApolloRise Tech](https://apollorise.tech)
 *Nov 2025 – Jun 2026*
 
-Cloud-based EdTech platform for foreign language learning: media handling, S3 cloud storage, interactive exercises, course purchases via Stripe.
+**[Tadestim](https://tadestim.com)** — cloud-based EdTech platform for foreign language learning: media handling, S3 cloud storage, interactive exercises, course purchases via Stripe.
 
 - AI-assisted development using *Qwen Code* and *Claude Code* agents
 - Integrated into Agile workflow with CI/CD pipelines
@@ -82,7 +82,7 @@ Stack: `PHP` `Laravel` `PostgreSQL` `Redis` `Google Cloud`
 ### Lead Backend Developer — Clivetor
 *Jan 2023 – Apr 2024*
 
-Designed and developed an image generation service based on StableDiffusion manually hosted in RunPod.
+Designed and developed an image generation service based on StableDiffusion manually hosted in RunPod — [imake.porn](https://imake.porn) *(adult content, NSFW 18+)*.
 
 - Built a Lumen / Swoole microservice with API for running ML pipelines in a serverless environment (RunPod.io): SD, upscale, age detection, face swap, and others
 
