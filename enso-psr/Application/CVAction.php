@@ -55,10 +55,11 @@ class CVAction extends ActionHandler
         $cv = file_get_contents(__DIR__ . '/../' . self::LANG_FILES[$lang]);
         $html = (new \ParsedownExtra())
             ->text($cv);
+        $description = $this->summaryOf($cv);
 
         $page = (new Template(__DIR__ . '/views/cv.php'))
             ->render(
-                vars: compact('html', 'lang', 'pdf')
+                vars: compact('html', 'lang', 'pdf', 'description')
             );
 
         $body = new BufferStream();
@@ -96,6 +97,25 @@ class CVAction extends ActionHandler
         $dompdf->render();
 
         return $dompdf->output();
+    }
+
+    /**
+     * First paragraph under the first `##` heading (the summary), as plain text for meta descriptions.
+     */
+    protected function summaryOf(string $markdown): string
+    {
+        if (! preg_match('/^## [^\r\n]+\R+(.+?)(?:\R{2,}|\z)/ms', $markdown, $m))
+        {
+            return '';
+        }
+
+        $text = preg_replace(
+            ['/\[([^\]]+)\]\([^)]*\)/', '/[*_`]+/', '/\s+/'],
+            ['$1', '', ' '],
+            $m[1]
+        );
+
+        return trim($text);
     }
 
     /**
